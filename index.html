@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eluvion | Registration Form</title>
+
+  <style>
+    :root {
+      --primary: #173f5f;
+      --secondary: #20639b;
+      --accent: #3caea3;
+      --light: #f4f8fb;
+      --dark: #17202a;
+      --danger: #d93025;
+      --success: #188038;
+      --border: #d8e1e8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #eaf5f7, #f7f9fc);
+      color: var(--dark);
+      padding: 30px 15px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.10);
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+    }
+
+    .logo {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .header h1 {
+      margin: 5px 0;
+      font-size: 36px;
+      letter-spacing: 2px;
+    }
+
+    .motto {
+      margin: 8px 0 0;
+      font-size: 16px;
+      font-style: italic;
+      opacity: .95;
+    }
+
+    .header p {
+      margin-top: 18px;
+      font-size: 14px;
+      opacity: .9;
+    }
+
+    /* FORM */
+    form {
+      padding: 35px;
+    }
+
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #edf1f4;
+    }
+
+    .section-number {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .required {
+      color: var(--danger);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: .2s;
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(32, 99, 155, .10);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .hint {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #6c757d;
+    }
+
+    /* PHOTO */
+    .photo-area {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      padding: 20px;
+      border: 2px dashed #cdd9e2;
+      border-radius: 12px;
+      background: #fafcfd;
+    }
+
+    .photo-preview {
+      width: 145px;
+      height: 165px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #edf2f5;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #7a8790;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .upload-button {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    .upload-button:hover {
+      background: var(--primary);
+    }
+
+    #photo {
+      display: none;
+    }
+
+    /* SIGNATURE */
+    .signature-wrapper {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: white;
+    }
+
+    #signaturePad {
+      width: 100%;
+      height: 220px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+      background:
+        linear-gradient(to bottom, transparent 96%, #dfe6eb 96%);
+      background-size: 100% 30px;
+    }
+
+    .signature-controls {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px;
+      background: #f6f8fa;
+      border-top: 1px solid var(--border);
+    }
+
+    .clear-btn {
+      border: none;
+      background: #fff;
+      color: var(--danger);
+      border: 1px solid #e2b8b5;
+      padding: 9px 15px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .clear-btn:hover {
+      background: #fff4f3;
+    }
+
+    /* AGREEMENT */
+    .agreement {
+      background: #f4f8fb;
+      padding: 18px;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .checkbox-row input {
+      width: auto;
+      margin-top: 3px;
+    }
+
+    .checkbox-row label {
+      margin: 0;
+      font-weight: normal;
+      line-height: 1.5;
+    }
+
+    /* BUTTONS */
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      border-radius: 9px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, var(--secondary), var(--accent));
+      color: white;
+    }
+
+    .submit-btn:hover {
+      opacity: .92;
+    }
+
+    .reset-btn {
+      background: #edf1f4;
+      color: #34495e;
+    }
+
+    .reset-btn:hover {
+      background: #e0e6eb;
+    }
+
+    .error {
+      color: var(--danger);
+      font-size: 12px;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .success-message {
+      display: none;
+      margin: 0 35px 30px;
+      padding: 18px;
+      border-radius: 10px;
+      background: #e9f7ef;
+      border: 1px solid #b7dfc5;
+      color: var(--success);
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      background: #f5f7f9;
+      color: #66727c;
+      font-size: 13px;
+    }
+
+    /* PRINT */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .container {
+        box-shadow: none;
+      }
+
+      .buttons,
+      .upload-button,
+      .signature-controls {
+        display: none;
+      }
+    }
+
+    /* MOBILE */
+    @media (max-width: 700px) {
+      body {
+        padding: 0;
+      }
+
+      .container {
+        border-radius: 0;
+      }
+
+      form {
+        padding: 22px 18px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .full {
+        grid-column: auto;
+      }
+
+      .photo-area {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .header h1 {
+        font-size: 30px;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+        <img src="Eluvion.png" alt="Eluvion">
+    </div>
+    <h1>ELUVION</h1>
+    <div class="motto">“Positive Transformation”</div>
+    <p>Membership & Registration Form</p>
+  </header>
+
+  <!-- FORM -->
+  <form id="registrationForm" novalidate>
+
+    <!-- PERSONAL INFORMATION -->
+    <section class="section">
+      <div class="section-title">
+        <span class="section-number">1</span>
+        Personal Information
+      </div>
+
+      <div class="grid">
+
+        <div>
+          <label for="firstName">
+            First Name <span class="required">*</span>
+          </label>
+          <input type="text" id="firstName" name="firstName"
+                 placeholder="Enter first name" required>
+          <div class="error" id="firstNameError">
+            Please enter your first name.
+          </div>
+        </div>
+
+        <div>
+          <label for="lastName">
+            Last Name <span class="required">*</span>
+          </label>
+          <input type="text" id="lastName" name="lastName"
+                 placeholder="Enter last name" required>
+          <div class="error" id="lastNameError">
+            Please enter your last name.
+          </div>
+        </div>
+
+        <div>
+          <label for="dob">
+            Date of Birth <span class="required">*</span>
+          </label>
+          <input type="date" id="dob" name="dob" required>
+          <div class="error" id="dobError">
+            Please enter your date of birth.
+          </div>
+        </div>
+
+        <div>
+          <label for="gender">
+            Gender <span class="required">*</span>
+          </label>
+          <select id="gender" name="gender" required>
+            <option value="">Select gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+            <option>Prefer not to say</option>
+          </select>
+          <div class="error" id="genderError">
+            Please select your gender.
+          </div>
+        </div>
+
+        <div>
+          <label for="phone">
+            Phone Number <span class="required">*</span>
+          </label>
+          <input type="tel" id="phone" name="phone"
+                 placeholder="+1 234 567 8900" required>
+          <div class="error" id="phoneError">
+            Please enter a valid phone number.
+          </div>
+        </div>
+
+        <div>
+          <label for="email">
+            Email Address <span class="required">*</span>
+          </label>
+          <input type="email" id="email" name="email"
+                 placeholder="name@example.com" required>
+          <div class="error" id="emailError">
+            Please enter a valid email address.
+          </div>
+        </div>
+
+        <div class="full">
+          <label for="address">
+            Residential Address <span class="required">*</span>
+          </label>
+          <textarea id="address" name="address"
+                    placeholder="Enter your full residential address"
+                    required></textarea>
+          <div class="error" id="addressError">
+            Please enter your address.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ORGANIZATION INFORMATION -->
+    <section class="section">
+      <div class="section-title">
+        <span class="section-number">2</span>
+        Organization Information
+      </div>
+
+      <div class="grid">
+
+        <div>
+          <label for="occupation">Occupation</label>
+          <input type="text" id="occupation" name="occupation"
+                 placeholder="Enter occupation">
+        </div>
+
+        <div>
+          <label for="membership">
+            Membership Type <span class="required">*</span>
+          </label>
+          <select id="membership" name="membership" required>
+            <option value="">Select membership type</option>
+            <option>Regular Member</option>
+            <option>Associate Member</option>
+            <option>Volunteer</option>
+            <option>Student Member</option>
+            <option>Other</option>
+          </select>
+          <div class="error" id="membershipError">
+            Please select a membership type.
+          </div>
+        </div>
+
+        <div>
+          <label for="country">
+            Country <span class="required">*</span>
+          </label>
+          <input type="text" id="country" name="country"
+                 placeholder="Enter country" required>
+          <div class="error" id="countryError">
+            Please enter your country.
+          </div>
+        </div>
+
+        <div>
+          <label for="state">State / Province</label>
+          <input type="text" id="state" name="state"
+                 placeholder="Enter state or province">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PHOTO -->
+    <section class="section">
+      <div class="section-title">
+        <span class="section-number">3</span>
+        Profile Photograph
+      </div>
+
+      <div class="photo-area">
+
+        <div class="photo-preview" id="photoPreview">
+          No photo selected
+        </div>
+
+        <div>
+          <label for="photo">Upload Your Photograph <span class="required">*</span></label>
+
+          <label for="photo" class="upload-button">
+            📷 Choose Photo
+          </label>
+
+          <input type="file"
+                 id="photo"
+                 name="photo"
+                 accept="image/jpeg,image/png,image/webp"
+                 required>
+
+          <span class="hint">
+            JPG, PNG or WebP. Maximum recommended size: 5 MB.
+          </span>
+
+          <div class="error" id="photoError">
+            Please upload a profile photograph.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EMERGENCY CONTACT -->
+    <section class="section">
+      <div class="section-title">
+        <span class="section-number">4</span>
+        Emergency Contact
+      </div>
+
+      <div class="grid">
+
+        <div>
+          <label for="emergencyName">
+            Full Name <span class="required">*</span>
+          </label>
+          <input type="text" id="emergencyName"
+                 name="emergencyName"
+                 placeholder="Emergency contact name" required>
+          <div class="error" id="emergencyNameError">
+            Please enter an emergency contact.
+          </div>
+        </div>
+
+        <div>
+          <label for="emergencyPhone">
+            Phone Number <span class="required">*</span>
+          </label>
+          <input type="tel" id="emergencyPhone"
+                 name="emergencyPhone"
+                 placeholder="Emergency contact phone" required>
+          <div class="error" id="emergencyPhoneError">
+            Please enter an emergency contact number.
+          </div>
+        </div>
+
+        <div class="full">
+          <label for="relationship">Relationship</label>
+          <input type="text" id="relationship"
+                 name="relationship"
+                 placeholder="e.g. Parent, spouse, sibling, friend">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SIGNATURE -->
+    <section class="section">
+      <div class="section-title">
+        <span class="section-number">5</span>
+        Applicant's Signature
+      </div>
+
+      <p class="hint">
+        Please sign inside the box below using your finger, stylus, mouse,
+        or trackpad.
+      </p>
+
+      <div class="signature-wrapper">
+
+        <canvas id="signaturePad"></canvas>
+
+        <div class="signature-controls">
+          <span class="hint">Digital signature</span>
+          <button type="button" class="clear-btn" id="clearSignature">
+            Clear Signature
+          </button>
+        </div>
+
+      </div>
+
+      <div class="error" id="signatureError">
+        Please provide your signature.
+      </div>
+    </section>
+
+    <!-- DECLARATION -->
+    <section class="section">
+      <div class="section-title">
+        <span class="section-number">6</span>
+        Declaration
+      </div>
+
+      <div class="agreement">
+        <div class="checkbox-row">
+          <input type="checkbox" id="agreement" name="agreement" required>
+
+          <label for="agreement">
+            I confirm that the information provided in this registration form
+            is accurate and complete to the best of my knowledge. I understand
+            that my photograph and digital signature are being submitted as
+            part of my Eluvion registration.
+            <span class="required">*</span>
+          </label>
+        </div>
+
+        <div class="error" id="agreementError">
+          You must accept the declaration before submitting.
+        </div>
+      </div>
+    </section>
+
+    <!-- BUTTONS -->
+    <div class="buttons">
+      <button type="reset" class="btn reset-btn">
+        Reset Form
+      </button>
+
+      <button type="submit" class="btn submit-btn">
+        Submit Registration
+      </button>
+    </div>
+
+  </form>
+
+  <div class="success-message" id="successMessage">
+    ✓ Registration form completed successfully.
+    <br><br>
+    Your information, photograph, and signature are ready to be processed.
+  </div>
+
+  <footer class="footer">
+    <strong>ELUVION</strong> · Positive Transformation
+  </footer>
+
+</div>
+
+
+<script>
+  /* ==========================================
+     PHOTO PREVIEW
+  ========================================== */
+
+  const photoInput = document.getElementById("photo");
+  const photoPreview = document.getElementById("photoPreview");
+
+  photoInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (!file) {
+      photoPreview.innerHTML = "No photo selected";
+      return;
+    }
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      alert("Please select a JPG, PNG, or WebP image.");
+      this.value = "";
+      photoPreview.innerHTML = "No photo selected";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert("The photo is larger than 5 MB. Please choose a smaller image.");
+      this.value = "";
+      photoPreview.innerHTML = "No photo selected";
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+      photoPreview.innerHTML =
+        `<img src="${event.target.result}" alt="Profile preview">`;
+    };
+
+    reader.readAsDataURL(file);
+  });
+
+
+  /* ==========================================
+     SIGNATURE PAD
+  ========================================== */
+
+  const canvas = document.getElementById("signaturePad");
+  const ctx = canvas.getContext("2d");
+
+  let drawing = false;
+  let hasSignature = false;
+
+  function resizeCanvas() {
+
+    const ratio = Math.max(window.devicePixelRatio || 1, 1);
+
+    const rect = canvas.getBoundingClientRect();
+
+    canvas.width = rect.width * ratio;
+    canvas.height = rect.height * ratio;
+
+    ctx.scale(ratio, ratio);
+
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#173f5f";
+  }
+
+  resizeCanvas();
+
+  window.addEventListener("resize", resizeCanvas);
+
+
+  function getPosition(event) {
+
+    const rect = canvas.getBoundingClientRect();
+
+    if (event.touches) {
+      return {
+        x: event.touches[0].clientX - rect.left,
+        y: event.touches[0].clientY - rect.top
+      };
+    }
+
+    return {
+      x: event.clientX - rect.left,
+      y: event.clientY - rect.top
+    };
+  }
+
+
+  function startDrawing(event) {
+
+    event.preventDefault();
+
+    drawing = true;
+    hasSignature = true;
+
+    const pos = getPosition(event);
+
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+  }
+
+
+  function draw(event) {
+
+    if (!drawing) return;
+
+    event.preventDefault();
+
+    const pos = getPosition(event);
+
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+  }
+
+
+  function stopDrawing(event) {
+
+    if (!drawing) return;
+
+    event.preventDefault();
+
+    drawing = false;
+    ctx.closePath();
+  }
+
+
+  canvas.addEventListener("mousedown", startDrawing);
+  canvas.addEventListener("mousemove", draw);
+  canvas.addEventListener("mouseup", stopDrawing);
+  canvas.addEventListener("mouseleave", stopDrawing);
+
+  canvas.addEventListener("touchstart", startDrawing, { passive: false });
+  canvas.addEventListener("touchmove", draw, { passive: false });
+  canvas.addEventListener("touchend", stopDrawing, { passive: false });
+
+
+  document.getElementById("clearSignature").addEventListener("click", function () {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    hasSignature = false;
+  });
+
+
+  /* ==========================================
+     VALIDATION
+  ========================================== */
+
+  function showError(id, show) {
+
+    const element = document.getElementById(id);
+
+    if (element) {
+      element.style.display = show ? "block" : "none";
+    }
+  }
+
+
+  function validateForm() {
+
+    let valid = true;
+
+    const requiredFields = [
+      ["firstName", "firstNameError"],
+      ["lastName", "lastNameError"],
+      ["dob", "dobError"],
+      ["gender", "genderError"],
+      ["phone", "phoneError"],
+      ["email", "emailError"],
+      ["address", "addressError"],
+      ["membership", "membershipError"],
+      ["country", "countryError"],
+      ["emergencyName", "emergencyNameError"],
+      ["emergencyPhone", "emergencyPhoneError"]
+    ];
+
+    requiredFields.forEach(([field, error]) => {
+
+      const element = document.getElementById(field);
+
+      if (!element.value.trim()) {
+        showError(error, true);
+        valid = false;
+      } else {
+        showError(error, false);
+      }
+
+    });
+
+
+    /* EMAIL VALIDATION */
+
+    const email = document.getElementById("email");
+
+    if (email.value.trim()) {
+
+      const emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!emailPattern.test(email.value.trim())) {
+        showError("emailError", true);
+        valid = false;
+      }
+    }
+
+
+    /* PHOTO */
+
+    if (!photoInput.files.length) {
+
+      showError("photoError", true);
+      valid = false;
+
+    } else {
+
+      showError("photoError", false);
+    }
+
+
+    /* SIGNATURE */
+
+    if (!hasSignature) {
+
+      showError("signatureError", true);
+      valid = false;
+
+    } else {
+
+      showError("signatureError", false);
+    }
+
+
+    /* AGREEMENT */
+
+    const agreement = document.getElementById("agreement");
+
+    if (!agreement.checked) {
+
+      showError("agreementError", true);
+      valid = false;
+
+    } else {
+
+      showError("agreementError", false);
+    }
+
+
+    return valid;
+  }
+
+
+  /* ==========================================
+     FORM SUBMISSION
+  ========================================== */
+
+  const form = document.getElementById("registrationForm");
+  const successMessage = document.getElementById("successMessage");
+
+  form.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    successMessage.style.display = "none";
+
+    if (!validateForm()) {
+
+      const firstError = document.querySelector(
+        ".error[style='display: block;']"
+      );
+
+      if (firstError) {
+        firstError.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      }
+
+      return;
+    }
+
+
+    /*
+      At this point the form is valid.
+
+      The photograph can be accessed with:
+        photoInput.files[0]
+
+      The signature can be accessed as an image with:
+        canvas.toDataURL("image/png")
+
+      To actually save registrations permanently,
+      connect this form to a backend/database.
+    */
+
+
+    successMessage.style.display = "block";
+
+    successMessage.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  });
+
+
+  /* ==========================================
+     RESET FORM
+  ========================================== */
+
+  form.addEventListener("reset", function () {
+
+    setTimeout(function () {
+
+      photoPreview.innerHTML = "No photo selected";
+
+      ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      hasSignature = false;
+
+      document.querySelectorAll(".error").forEach(function (error) {
+        error.style.display = "none";
+      });
+
+      successMessage.style.display = "none";
+
+    }, 0);
+
+  });
+</script>
+
+</body>
+</html>
+```
